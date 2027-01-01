@@ -61,6 +61,12 @@ AWS_BUCKET=kraftak
 AWS_ACL=public-read
 ```
 
+### 문의 메일
+- 문의 메일은 `src/api/contact/controllers/contact.ts`가 이메일 플러그인(nodemailer, `config/plugins.ts`의 `SMTP_*`)으로 보낸다. 발송에 실패해도 오류를 삼키고 API는 성공으로 답해, 메일이 끊겨도 드러나지 않는다. 수신 주소는 코드에 고정돼 있다.
+- 배포는 `dist`만 올리고 서버 `.env`를 건드리지 않는다. SMTP 값은 서버마다 손으로 넣은 것이라 서로 달라질 수 있다.
+- Gmail 앱 비밀번호를 쓰는 계정은 계정 비밀번호를 바꾸면 그 계정의 앱 비밀번호가 모두 폐기된다.
+- 서버에서 SMTP가 되는지는 수동 실행 워크플로 `.github/workflows/smtp-check.yml`로 확인한다.
+
 ## API 엔드포인트
 
 엔드포인트 목록과 Postman 컬렉션 안내는 [`docs/agent/api-endpoints.md`](docs/agent/api-endpoints.md) 에 있다. API 를 추가, 수정하거나 호출 경로를 확인할 때 읽는다.
